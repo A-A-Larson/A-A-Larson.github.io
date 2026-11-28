@@ -146,9 +146,12 @@ section {
   width: 100%;
 }
 
+/* Sized from the landing height at the photo's own aspect ratio (1900 x 942), so it is never cropped
+   and always scales with the hands and the page edge. */
 .bodyLayer {
   position: fixed;
-  max-width: 540px;
+  width: calc(var(--parH) * 1900 / 942);
+  max-width: none;
 }
 
 .handsbg {
@@ -1752,7 +1755,6 @@ a.footer-icon {
   
   .bodyLayer {
     position: fixed;
-    max-width: 950px;
     top: -1px;
   }
   
@@ -2123,3 +2125,42 @@ a.footer-icon {
     transform: scale(1);
   }
 }
+
+/* PHONES ON THEIR SIDE START
+   Short, wide screens: give the landing a bigger share of the height, so the body and hands stay a
+   reasonable size, and shrink the heading to fit what is left. Last in the file so it wins. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --parH: min(60vh, 70vw);
+  }
+
+  @supports (height: 1svh) {
+    :root {
+      --parH: min(60svh, 70vw);
+    }
+  }
+
+  .headerLayer {
+    font-size: 1rem;
+  }
+
+  .headerIntro {
+    font-size: clamp(1rem, 7svh, 1.5rem);
+    line-height: 1;
+  }
+
+  .headerName {
+    font-size: clamp(2rem, 16svh, 4rem);
+    line-height: 1;
+    letter-spacing: .06em;
+  }
+
+  .main__action {
+    margin-top: 0.25em;
+  }
+
+  .main__scroll {
+    width: clamp(1.5rem, 8svh, 2.5rem);
+  }
+}
+/* PHONES ON THEIR SIDE END */

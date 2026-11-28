@@ -54,4 +54,5 @@ Mix of Tailwind utilities and hand-written classes in `globals.css` (grid areas,
 
 - Tailwind's `dark:` variant only matches descendants of `.dark`, so it cannot style `<html>` itself. `globals.css` sets the dark page background with `html.dark { ... }`.
 - `.workWrap` carries the Work section's local color palette; the detail pages reuse it, and their styles are the `.proj*` and `.carousel*` classes.
+- The landing is sized from one variable, `--parH` (on `:root`): the body photo, page edge, hands and the footer feet all scale from it, so they keep their proportions. `--feetScale` and `--handScale` tune the feet and hands. A block at the very end of `globals.css` handles phones on their side (landscape, under 500px tall) by giving the landing 60% of the height and shrinking the heading.
 - Anchors that land on a section heading rely on `scroll-margin-top` using `--stickyNavH` (72px from 768px up; the nav measures 54px on desktop and 78px around 820px wide). If the nav height changes, update that one variable.
