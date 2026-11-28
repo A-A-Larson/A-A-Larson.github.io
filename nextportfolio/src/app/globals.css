@@ -80,6 +80,13 @@ section {
   }
 }
 
+/* Narrow screens get their own feet size. */
+@media (max-width: 767px) {
+  :root {
+    --feetScale: 3.6;
+  }
+}
+
 /* Every layer (body photo, page edge, hands) is sized from --parH, so they scale together. The 70vw cap shrinks the whole composition on narrow screens, which keeps the
    hands at the same distance and proportions from the body instead of running off the screen. */
 .parallax {
@@ -1573,9 +1580,10 @@ section {
 /* FOOTER START */
 
 /* The feet photo is sized from --parH (see .footerImg) so the feet keep their proportions to the body and
-   hands. --footH leaves room for the shoes (about 0.26 x --parH) plus the links under them. */
+   hands. --footH leaves room for the shoes (the photo's shoes end about 0.11 x its width down) plus the
+   links under them. */
 .footerSection {
-  --footH: calc(0.26 * var(--parH) + 120px);
+  --footH: calc(0.11 * var(--feetScale) * var(--parH) + 120px);
   height: var(--footH);
   width: 100%;
   overflow: hidden;
@@ -1809,7 +1817,7 @@ a.footer-icon {
   /* FOOTER START */
 
 .footerSection {
-  --footH: calc(0.26 * var(--parH) + 160px);
+  --footH: calc(0.11 * var(--feetScale) * var(--parH) + 160px);
   height: var(--footH);
   width: 100%;
   overflow: hidden;
