@@ -64,27 +64,30 @@ section {
 }
 
 .landingSection {
-  grid-area: landing;  
+  grid-area: landing;
+  --parH: min(45vh, 70vw);
 }
 
+@supports (height: 1svh) {
+  .landingSection {
+    --parH: min(45svh, 70vw);
+  }
+}
+
+/* --parH is the landing height. Every layer (body photo, page edge, hands) is sized from it, so they
+   scale together. The 70vw cap shrinks the whole composition on narrow screens, which keeps the
+   hands at the same distance and proportions from the body instead of running off the screen. */
 .parallax {
-  --parH: 45vh;
   position: relative;
   height: var(--parH);
   display: flex;
   justify-content: center;
 }
 
-@supports (height: 1svh) {
-  .parallax {
-    --parH: 45svh;
-  }
-}
 
 .parallax > * {
   position: absolute;
-  height: 45vh;
-  height: 45svh;
+  height: var(--parH);
   object-fit: cover;
 }
 
@@ -138,16 +141,16 @@ section {
   z-index: 2;
 }
 
-/* The two fists sit a fixed distance apart, centered on the page: about shoulder width of the
-   body photo (1.05 x the landing height), but never so wide that a fist leaves the screen.
-   Fist centers sit 0.27 and 0.28 of the landing height in from the inner edges of their images. */
+/* The two fists sit a fixed distance apart, centered on the page: 1.15 x the landing height, a little
+   wider than the shoulders of the body photo (about 1.04 x). Fist centers sit 0.27 and 0.28 of the
+   landing height in from the inner edges of their images, hence the 0.548 below. */
 .handsLayers{
   position: absolute;
   height: var(--parH);
   display: flex;
   width: 100%;
   justify-content: center;
-  gap: calc(min(1.05 * var(--parH), 100% - 0.26 * var(--parH)) - 0.548 * var(--parH));
+  gap: calc(0.602 * var(--parH));
   z-index: 2;
 }
 
@@ -159,8 +162,8 @@ section {
 
 .headerLayer {
   position: relative;
-  height: 55vh;
-  height: 55svh;
+  height: calc(100vh - var(--parH));
+  height: calc(100svh - var(--parH));
   z-index: 1;
   display: flex;
   justify-content: center;
@@ -1693,13 +1696,13 @@ a.footer-icon {
 
 @media (min-width: 768px) {
 
-  .parallax {
-    --parH: 75vh;
+  .landingSection {
+    --parH: min(75vh, 70vw);
   }
 
   @supports (height: 1svh) {
-    .parallax {
-      --parH: 75svh;
+    .landingSection {
+      --parH: min(75svh, 70vw);
     }
   }
   
@@ -1726,8 +1729,8 @@ a.footer-icon {
   }
   
   .headerLayer {
-    height: 25vh;
-    height: 25svh;
+    height: calc(100vh - var(--parH));
+    height: calc(100svh - var(--parH));
     font-size: 2.25rem;
   }
 
