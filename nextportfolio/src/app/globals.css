@@ -160,7 +160,7 @@ section {
   height: var(--parH);
   width: fit-content;
   flex: none;
-  transform: scale(var(--handScale, 0.85));
+  transform: scale(var(--handScale, 0.90));
 }
 
 .LHand {
