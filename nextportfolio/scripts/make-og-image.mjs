@@ -19,7 +19,6 @@ const outDir = join(root, 'out');
 const target = join(root, 'public/og.jpg');
 const WIDTH = 1200;
 const HEIGHT = 630;
-const TAGLINE = 'Full-Stack Developer';
 const LANDING_HEIGHT = 390; // px; the live page uses 75% of the screen height
 
 if (!existsSync(join(outDir, 'index.html'))) {
@@ -78,19 +77,13 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   await send('Page.navigate', { url: base });
   await sleep(2500);
-  // A shorter landing leaves room under the name for the tagline. Then add the tagline and hide the scroll arrow;
-  // neither is on the live page.
+  // A shorter landing fits the 1200x630 frame. Hide the scroll arrow, which is not part of the picture.
   await evaluate(`(() => {
     document.documentElement.style.setProperty('--parH', '${LANDING_HEIGHT}px');
     document.querySelector('.main__action')?.remove();
     const noEdge = document.createElement('style');
     noEdge.textContent = '.mainGrid { box-shadow: none !important; } .navHeader, nav { display: none !important; }';
     document.head.appendChild(noEdge);
-    const name = document.querySelector('.headerName');
-    const tag = document.createElement('div');
-    tag.textContent = ${JSON.stringify(TAGLINE)};
-    tag.style.cssText = 'font-family: var(--font-just-another-hand); font-size: 2.25rem; letter-spacing: .08em; margin-top: 1.1rem; text-align: center; opacity: .8;';
-    name?.after(tag);
   })()`);
   await sleep(800);
   const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 86 });

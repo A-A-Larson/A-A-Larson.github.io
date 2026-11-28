@@ -23,7 +23,7 @@ export const metadata = {
         url: '/og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Andrew Larson, Full-Stack Developer, holding the top of the web page',
+        alt: 'Andrew Larson holding the top of the web page, with the greeting "Hi, I\'m Andrew Larson"',
       },
     ],
   },
