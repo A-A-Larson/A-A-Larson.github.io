@@ -65,17 +65,22 @@ section {
 
 .landingSection {
   grid-area: landing;
+}
+
+/* --parH is the landing height. It lives on :root so the footer can size the feet from it too.
+   --feetScale is the width of the feet photo as a multiple of --parH: lower it for smaller feet. */
+:root {
   --parH: min(45vh, 70vw);
+  --feetScale: 2.4;
 }
 
 @supports (height: 1svh) {
-  .landingSection {
+  :root {
     --parH: min(45svh, 70vw);
   }
 }
 
-/* --parH is the landing height. Every layer (body photo, page edge, hands) is sized from it, so they
-   scale together. The 70vw cap shrinks the whole composition on narrow screens, which keeps the
+/* Every layer (body photo, page edge, hands) is sized from --parH, so they scale together. The 70vw cap shrinks the whole composition on narrow screens, which keeps the
    hands at the same distance and proportions from the body instead of running off the screen. */
 .parallax {
   position: relative;
@@ -1567,10 +1572,10 @@ section {
 
 /* FOOTER START */
 
-/* --footH is the footer height. The feet photo is cropped to its top edge (see .footerImg), so the
-   shoes always show in full above the links, which sit at the bottom of the footer. */
+/* The feet photo is sized from --parH (see .footerImg) so the feet keep their proportions to the body and
+   hands. --footH leaves room for the shoes (about 0.26 x --parH) plus the links under them. */
 .footerSection {
-  --footH: 250px;
+  --footH: calc(0.26 * var(--parH) + 120px);
   height: var(--footH);
   width: 100%;
   overflow: hidden;
@@ -1620,9 +1625,10 @@ section {
 } removed with footerV1*/
 
 .footerImg {
-  height: 100%;
-  max-width: 1150px;
-  object-position: center top;
+  top: 0;
+  width: calc(var(--parH) * var(--feetScale));
+  max-width: none;
+  height: auto;
 }
 
 .footer-icon {
@@ -1715,12 +1721,12 @@ a.footer-icon {
 
 @media (min-width: 768px) {
 
-  .landingSection {
+  :root {
     --parH: min(75vh, 70vw);
   }
 
   @supports (height: 1svh) {
-    .landingSection {
+    :root {
       --parH: min(75svh, 70vw);
     }
   }
@@ -1803,7 +1809,7 @@ a.footer-icon {
   /* FOOTER START */
 
 .footerSection {
-  --footH: 370px;
+  --footH: calc(0.26 * var(--parH) + 160px);
   height: var(--footH);
   width: 100%;
   overflow: hidden;
@@ -1843,10 +1849,7 @@ a.footer-icon {
   height: 35svh;
 } removed with footerV1 */
 
-.footerImg {
-  height: 100%;
-  max-width: 1900px;
-}
+
 
 .footer-icon {
   padding-right: .35em;
