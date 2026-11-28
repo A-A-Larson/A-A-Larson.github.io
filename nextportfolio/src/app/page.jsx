@@ -4,7 +4,7 @@ import NavHeader from './components/NavHeader';
 import AboutMe from './components/AboutMe';
 import Work from './components/Work';
 import ApiDemo from "./components/ApiDemo";
-import Footer2 from './components/Footer2';
+import Footer from './components/Footer';
 
 
 export default function Home() {    
@@ -26,7 +26,7 @@ export default function Home() {
           <ApiDemo/>
         </section>
       </main>
-      <Footer2 /> 
+      <Footer /> 
     </div>
   )
 };
