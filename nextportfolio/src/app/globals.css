@@ -68,11 +68,17 @@ section {
 }
 
 .parallax {
+  --parH: 45vh;
   position: relative;
-  height: 45vh;
-  height: 45svh;
+  height: var(--parH);
   display: flex;
   justify-content: center;
+}
+
+@supports (height: 1svh) {
+  .parallax {
+    --parH: 45svh;
+  }
 }
 
 .parallax > * {
@@ -132,20 +138,23 @@ section {
   z-index: 2;
 }
 
+/* The two fists sit a fixed distance apart, centered on the page: about shoulder width of the
+   body photo (1.05 x the landing height), but never so wide that a fist leaves the screen.
+   Fist centers sit 0.27 and 0.28 of the landing height in from the inner edges of their images. */
 .handsLayers{
   position: absolute;
-  height: 45vh;
-  height: 45svh;
+  height: var(--parH);
   display: flex;
   width: 100%;
-  justify-content: space-between;
+  justify-content: center;
+  gap: calc(min(1.05 * var(--parH), 100% - 0.26 * var(--parH)) - 0.548 * var(--parH));
   z-index: 2;
 }
 
 .hand {
-  height: 45vh;
-  height: 45svh;
+  height: var(--parH);
   width: fit-content;
+  flex: none;
 }
 
 .headerLayer {
@@ -1665,16 +1674,6 @@ a.footer-icon {
 
 @media (min-width: 550px) {
 
-  .handsLayers{
-    position: absolute;
-    height: 45vh;
-    height: 45svh;
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    z-index: 2;
-  }
-
   .headerH1 {
     display: flex;
     flex-direction: column;
@@ -1695,17 +1694,18 @@ a.footer-icon {
 @media (min-width: 768px) {
 
   .parallax {
-    position: relative;
-    height: 75vh;
-    height: 75svh;
-    display: flex;
-    justify-content: center;
+    --parH: 75vh;
+  }
+
+  @supports (height: 1svh) {
+    .parallax {
+      --parH: 75svh;
+    }
   }
   
   .parallax > * {
     position: absolute;
-    height: 75vh;
-    height: 75svh;
+    height: var(--parH);
     object-fit: cover;
   }
     
@@ -1725,20 +1725,6 @@ a.footer-icon {
     z-index: 1;
   }
   
-  .handsLayers{
-    position: absolute;
-    height: 75vh;
-    height: 75svh;
-    display: flex;
-    width: 100%;
-  }
-
-  .hand {
-    height: 75vh;
-    height: 75svh;
-    width: fit-content;
-  }
-
   .headerLayer {
     height: 25vh;
     height: 25svh;
@@ -1932,18 +1918,7 @@ a.footer-icon {
   
 }
 
-@media (min-width: 1400px) {
-  
-  .handsLayers{
-    position: absolute;
-    height: 45vh;
-    height: 45svh;
-    display: flex;
-    width: 100%;
-    justify-content: space-around;
-    z-index: 2;
-  }
-}
+
 
 @keyframes textReveal{
   0%{
