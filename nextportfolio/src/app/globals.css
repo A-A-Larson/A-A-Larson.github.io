@@ -82,6 +82,8 @@ section {
   height: var(--parH);
   display: flex;
   justify-content: center;
+  /* The body photo is position: fixed; clip it to this box so it cannot show through lower down the page. */
+  clip-path: inset(0);
 }
 
 
@@ -1565,9 +1567,11 @@ section {
 
 /* FOOTER START */
 
+/* --footH is the footer height. The feet photo is cropped to its top edge (see .footerImg), so the
+   shoes always show in full above the links, which sit at the bottom of the footer. */
 .footerSection {
-  height: 18vh;
-  height: 18svh;
+  --footH: 250px;
+  height: var(--footH);
   width: 100%;
   overflow: hidden;
   grid-area: footers;
@@ -1577,8 +1581,7 @@ section {
 .footerParallax {
   position: fixed;
   width: 100%;
-  height: 18vh;
-  height: 18svh;
+  height: var(--footH);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -1619,10 +1622,10 @@ section {
 .footerImg {
   height: 100%;
   max-width: 1150px;
+  object-position: center top;
 }
 
 .footer-icon {
-  transition: transform 0.5s;
   padding-right: .25em;
   padding-left: .25em;
   display: flex;
@@ -1638,6 +1641,18 @@ section {
 a.footer-icon {
   color: inherit;
   text-decoration: none;
+}
+
+/* Same lift as the cards in the Work section. */
+@media (prefers-reduced-motion: no-preference) {
+  .footer-icon {
+    transition: transform 0.25s ease;
+  }
+
+  .footer-icon:hover,
+  .footer-icon:focus-visible {
+    transform: translateY(-4px);
+  }
 }
 
 /* FOOTER END */
@@ -1667,7 +1682,6 @@ a.footer-icon {
   }
 
   .footer-icon {
-    transition: transform 0.5s;
     padding-right: .35em;
     padding-left: .35em;
     display: flex;
@@ -1789,8 +1803,8 @@ a.footer-icon {
   /* FOOTER START */
 
 .footerSection {
-  height: 25vh;
-  height: 25svh;
+  --footH: 370px;
+  height: var(--footH);
   width: 100%;
   overflow: hidden;
   grid-area: footers;
@@ -1800,8 +1814,7 @@ a.footer-icon {
 .footerParallax {
   position: fixed;
   width: 100%;
-  height: 25vh;
-  height: 25svh;
+  height: var(--footH);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -1836,7 +1849,6 @@ a.footer-icon {
 }
 
 .footer-icon {
-  transition: transform 0.5s;  
   padding-right: .35em;
   padding-left: .35em;
   display: flex;
