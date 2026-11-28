@@ -94,7 +94,14 @@ section {
   height: var(--parH);
   display: flex;
   justify-content: center;
-  /* The body photo is position: fixed; clip it to this box so it cannot show through lower down the page. */
+}
+
+/* The body photo is position: fixed; this wrapper clips it to the landing box so it cannot show through lower
+   down the page (clip-path is here, not on .parallax, so the hands can still sit above the header). */
+.bodyClip {
+  width: 100%;
+  display: flex;
+  justify-content: center;
   clip-path: inset(0);
 }
 
@@ -154,10 +161,6 @@ section {
   max-width: none;
 }
 
-.handsbg {
-  z-index: 2;
-}
-
 /* The two fists sit a fixed distance apart, centered on the page: 1.15 x the landing height, a little
    wider than the shoulders of the body photo (about 1.04 x). Fist centers sit 0.27 and 0.28 of the
    landing height in from the inner edges of their images, hence the 0.548 below. */
@@ -188,10 +191,15 @@ section {
   transform-origin: 68% 87.5%;
 }
 
+/* The header is the page the man is holding. Its top edge sits 14% of the landing height above the bottom of the
+   landing, which is where the fists are, so the hands (z-index 2) overlap it. The padding puts the content back
+   where it would be if the header began below the landing. */
 .headerLayer {
   position: relative;
-  height: calc(100vh - var(--parH));
-  height: calc(100svh - var(--parH));
+  margin-top: calc(var(--parH) * -0.14);
+  padding-top: calc(var(--parH) * 0.14);
+  height: calc(100vh - var(--parH) * 0.86);
+  height: calc(100svh - var(--parH) * 0.86);
   z-index: 1;
   display: flex;
   justify-content: center;
@@ -1764,8 +1772,6 @@ a.footer-icon {
   }
   
   .headerLayer {
-    height: calc(100vh - var(--parH));
-    height: calc(100svh - var(--parH));
     font-size: 2.25rem;
   }
 

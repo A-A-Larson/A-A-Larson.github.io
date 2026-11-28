@@ -1,6 +1,4 @@
 import BodyImg from '../img/henley.webp';
-import HandsLight from '../img/HandsUWlbg.webp';
-import HandsDark from '../img/HandsUWdbg.webp';
 import LHand from '../img/LHand.webp';
 import RHand from '../img/RHand.webp';
 import Image from 'next/image';
@@ -20,29 +18,16 @@ export default function Landing() {
 
             {/* <Carousel/> */}
             
-            <Image
-              className='bodyLayer'                
-              width={1900}
-              height={942}
-              src={BodyImg}   
-              priority={true}  
-              alt='Man with hands overlapping the top of the webpage as if he is holding onto it'
-            />    
-            <Image       
-              className='handsbg block dark:hidden'        
-              src={HandsLight}
-              priority={true} 
-              alt='Floating hands'
-              width={6880}
-              height={1440}                    
-            />    
-            <Image  
-              className='handsbg hidden dark:block'             
-              src={HandsDark}
-              alt='Floating hands'
-              width={6880}
-              height={1440}                     
-            />    
+            <div className='bodyClip'>
+              <Image
+                className='bodyLayer'
+                width={1900}
+                height={942}
+                src={BodyImg}
+                priority={true}
+                alt='Man with hands overlapping the top of the webpage as if he is holding onto it'
+              />
+            </div>
 
             <div className="handsLayers">                
               <Image       
