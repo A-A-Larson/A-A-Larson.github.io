@@ -353,13 +353,13 @@ section {
   }
 }
 
+/* The photo file is cropped to the person, so it can fill its column. */
 .aboutImg {
   grid-area: grid4;
-  height: 50vh;
-  width: auto;
-  object-fit: contain;
+  width: min(100%, 26rem);
+  height: auto;
   justify-self: center;
-  align-self: flex-end;
+  align-self: start;
 }
 
 .projectSection {
@@ -1889,11 +1889,10 @@ a.footer-icon {
 
   .aboutImg {
     grid-area: grid4;
-    height: 55vh;
-    width: auto;
-    object-fit: contain;
+    width: min(100%, 26rem);
+    height: auto;
     justify-self: center;
-    align-self: end;
+    align-self: start;
   }
  
   .projectContentContainer {

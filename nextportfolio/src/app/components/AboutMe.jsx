@@ -20,8 +20,8 @@ export default function AboutMe() {
             <Image
               className='aboutImg'
               src={About}
-              width={1079}
-              height={1592}
+              width={985}
+              height={911}
               alt='A profile picture of Andrew Larson'
             />
 
