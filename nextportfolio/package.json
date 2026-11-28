@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "shots": "node scripts/generate-screenshots.mjs",
+    "og": "node scripts/make-og-image.mjs",
     "predev": "npm run shots",
     "dev": "next dev",
     "prebuild": "npm run shots",

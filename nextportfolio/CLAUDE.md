@@ -10,6 +10,7 @@ Run from `nextportfolio/` (the git root is its parent, so paths in git are prefi
 - `npm run build` â€” static export to `out/` (`output: 'export'`); `npm start` does not apply
 - `npm run shots` (also runs automatically before `dev` and `build`) regenerates `src/app/data/screenshots.generated.js` from the folders in `src/app/img/projects/`. Commit the generated file.
 - `node scripts/compose-phones.mjs <out> <shot1> [shot2] [shot3]` puts 1 to 3 phone screenshots side by side on a 1600x1200 canvas (see "Project screenshots").
+- `npm run og` (after `npm run build`) regenerates `public/og.jpg`, the 1200x630 link-preview image, by screenshotting the built home page in headless Chrome. The Open Graph and Twitter tags that use it are in `layout.jsx` (`metadata`). Commit the new image; chat apps cache previews, so changes can take a while to show.
 - `npm run lint` â€” `eslint src` (ESLint 9 flat config in `eslint.config.mjs`, extends `eslint-config-next/core-web-vitals`). `next lint` no longer exists in Next 16.
 
 No test framework configured.
