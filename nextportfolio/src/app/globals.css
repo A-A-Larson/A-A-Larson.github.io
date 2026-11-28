@@ -71,7 +71,7 @@ section {
    --feetScale is the width of the feet photo as a multiple of --parH: lower it for smaller feet. */
 :root {
   --parH: min(45vh, 70vw);
-  --feetScale: 2.4;
+  --feetScale: 3;
 }
 
 @supports (height: 1svh) {
