@@ -154,10 +154,21 @@ section {
   z-index: 2;
 }
 
+/* Each hand shrinks by --handScale around the middle of its fist, so the fist stays where it is (on the
+   page edge, at the same spacing) and the aspect ratio is untouched. Lower the number for smaller hands. */
 .hand {
   height: var(--parH);
   width: fit-content;
   flex: none;
+  transform: scale(var(--handScale, 0.85));
+}
+
+.LHand {
+  transform-origin: 32% 87%;
+}
+
+.RHand {
+  transform-origin: 68% 87.5%;
 }
 
 .headerLayer {
