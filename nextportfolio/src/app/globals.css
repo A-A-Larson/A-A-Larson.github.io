@@ -174,8 +174,9 @@ section {
   z-index: 2;
 }
 
-/* Each hand shrinks by --handScale around the middle of its fist, so the fist stays where it is (on the
-   page edge, at the same spacing) and the aspect ratio is untouched. Lower the number for smaller hands. */
+/* Each hand shrinks by --handScale and the aspect ratio is untouched. Lower the number for smaller hands.
+   The origin is the row where the thumbs end (row 1239 of 1440 in the hand images, 86.04%): that row lines up
+   with the top of the header whatever the scale, so the thumbs never poke over the page or leave a gap. */
 .hand {
   height: var(--parH);
   width: fit-content;
@@ -184,22 +185,22 @@ section {
 }
 
 .LHand {
-  transform-origin: 32% 87%;
+  transform-origin: 32% 86.04%;
 }
 
 .RHand {
-  transform-origin: 68% 87.5%;
+  transform-origin: 68% 86.04%;
 }
 
-/* The header is the page the man is holding. Its top edge sits 14% of the landing height above the bottom of the
-   landing, which is where the fists are, so the hands (z-index 2) overlap it. The padding puts the content back
-   where it would be if the header began below the landing. */
+/* The header is the page the man is holding. Its top edge is 86.04% of the way down the landing, the same row
+   where the thumbs in the hand images end (see .hand), so the hands (z-index 2) overlap it. The padding puts the
+   content back where it would be if the header began below the landing. */
 .headerLayer {
   position: relative;
-  margin-top: calc(var(--parH) * -0.14);
-  padding-top: calc(var(--parH) * 0.14);
-  height: calc(100vh - var(--parH) * 0.86);
-  height: calc(100svh - var(--parH) * 0.86);
+  margin-top: calc(var(--parH) * -0.1396);
+  padding-top: calc(var(--parH) * 0.1396);
+  height: calc(100vh - var(--parH) * 0.8604);
+  height: calc(100svh - var(--parH) * 0.8604);
   z-index: 1;
   display: flex;
   justify-content: center;
