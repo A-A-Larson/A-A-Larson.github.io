@@ -83,7 +83,7 @@ section {
 /* Narrow screens get their own feet size. */
 @media (max-width: 767px) {
   :root {
-    --feetScale: 3.6;
+    --feetScale: 3.3;
   }
 }
 
